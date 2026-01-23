@@ -63,10 +63,7 @@ fn get_package_info(package_name: &str) -> Result<PackageInfo, String> {
         .map_err(|e| format!("Failed to run cargo info: {}", e))?;
 
     if !output.status.success() {
-        return Err(format!(
-            "cargo info {} failed",
-            package_name
-        ));
+        return Err(format!("cargo info {} failed", package_name));
     }
 
     let stdout = String::from_utf8_lossy(&output.stdout);
@@ -114,10 +111,7 @@ fn parse_cargo_info(output: &str) -> Result<PackageInfo, String> {
 
 /// Enrich all packages with metadata in parallel
 pub fn enrich_packages(packages: Vec<Package>) -> Vec<Package> {
-    packages
-        .into_par_iter()
-        .map(enrich_package)
-        .collect()
+    packages.into_par_iter().map(enrich_package).collect()
 }
 
 #[cfg(test)]

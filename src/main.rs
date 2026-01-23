@@ -13,7 +13,10 @@ enum Cargo {
 }
 
 #[derive(clap::Args)]
-#[command(version, about = "List installed cargo binaries with descriptions and metadata")]
+#[command(
+    version,
+    about = "List installed cargo binaries with descriptions and metadata"
+)]
 struct CliArgs {
     /// Output format: markdown, json, plain, interactive
     #[arg(short, long, default_value = "interactive")]
@@ -91,4 +94,3 @@ fn run() -> Result<(), String> {
 
     Ok(())
 }
-

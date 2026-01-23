@@ -1,3 +1,4 @@
+use semver::Version;
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
 
@@ -45,9 +46,16 @@ impl Package {
         self.name.to_lowercase().cmp(&other.name.to_lowercase())
     }
 
-    /// Sort by version (as strings for simplicity)
+    /// Sort by version using semantic versioning
     pub fn cmp_by_version(&self, other: &Self) -> Ordering {
-        self.version.cmp(&other.version)
+        match (
+            Version::parse(&self.version),
+            Version::parse(&other.version),
+        ) {
+            (Ok(a), Ok(b)) => a.cmp(&b),
+            // Fall back to string comparison if parsing fails
+            _ => self.version.cmp(&other.version),
+        }
     }
 
     /// Get a one-line summary for plain text output
@@ -96,5 +104,15 @@ mod tests {
             None,
         );
         assert_eq!(pkg.summary(), "bat 0.26.0 - A cat(1) clone");
+    }
+
+    #[test]
+    fn test_version_comparison() {
+        let pkg_1_9 = Package::new("test".to_string(), "1.9.0".to_string());
+        let pkg_1_10 = Package::new("test".to_string(), "1.10.0".to_string());
+
+        // Semver: 1.10.0 > 1.9.0 (not lexicographic where "1.10" < "1.9")
+        assert_eq!(pkg_1_9.cmp_by_version(&pkg_1_10), Ordering::Less);
+        assert_eq!(pkg_1_10.cmp_by_version(&pkg_1_9), Ordering::Greater);
     }
 }

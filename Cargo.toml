@@ -10,6 +10,7 @@ readme = "README.md"
 repository = "https://git.sr.ht/~danprobst/cargo-install-describe"
 keywords = ["cargo", "cli", "tools", "installed", "describe"]
 categories = ["command-line-utilities", "development-tools::cargo-plugins"]
+exclude = ["CODE_REVIEW*.md"]
 
 [dependencies]
 semver = "1.0"

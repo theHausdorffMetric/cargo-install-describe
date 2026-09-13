@@ -1,22 +1,25 @@
 [package]
 name = "cargo-install-describe"
-version = "0.1.0"
-edition = "2021"
-rust-version = "1.70"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.98"
 description = "A cargo subcommand to list installed cargo binaries with descriptions and metadata"
 license = "MIT OR Apache-2.0"
 authors = ["Daniel Probst <daniel@probst.dev>"]
 readme = "README.md"
-repository = "https://git.sr.ht/~danprobst/cargo-install-describe"
+repository = "https://github.com/theHausdorffMetric/cargo-install-describe"
 keywords = ["cargo", "cli", "tools", "installed", "describe"]
 categories = ["command-line-utilities", "development-tools::cargo-plugins"]
-exclude = ["CODE_REVIEW*.md"]
+include = ["src/**", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
 [dependencies]
-semver = "1.0"
-clap = { version = "4.5", features = ["derive"] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-owo-colors = "4.0"
-regex = "1.10"
-rayon = "1.8"
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+owo-colors = "4"
+regex = "1"
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tar = "0.4"
+thiserror = "2"
+toml = "1"

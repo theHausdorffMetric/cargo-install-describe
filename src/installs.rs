@@ -157,8 +157,7 @@ mod tests {
     #[test]
     fn spec_path() {
         let (n, _, s) =
-            parse_spec("aranet-oxide 0.0.1 (path+file:///home/me/src/aranet-oxide)")
-                .unwrap();
+            parse_spec("aranet-oxide 0.0.1 (path+file:///home/me/src/aranet-oxide)").unwrap();
         assert_eq!(n, "aranet-oxide");
         assert_eq!(
             s,

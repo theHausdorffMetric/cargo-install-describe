@@ -10,7 +10,7 @@ bat 0.26.1
   → https://github.com/sharkdp/bat
   MIT OR Apache-2.0
 
-helix-term 25.7.1  path:/home/dan/dev/helix/helix-term
+helix-term 25.7.1  path:/home/me/src/helix/helix-term
   A post-modern text editor.
   → https://helix-editor.com
   MPL-2.0 · bins: hx
@@ -76,7 +76,7 @@ Options: `-f/--format auto|interactive|markdown|json|plain`,
       "name": "helix-term",
       "version": "25.7.1",
       "source": "path",
-      "path": "/home/dan/dev/helix/helix-term",
+      "path": "/home/me/src/helix/helix-term",
       "bins": ["hx"],
       "metadata_from": "path-manifest"
     }

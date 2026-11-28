@@ -157,13 +157,13 @@ mod tests {
     #[test]
     fn spec_path() {
         let (n, _, s) =
-            parse_spec("aranet-oxide 0.0.1 (path+file:///home/dan/dev/ideas/aranet-oxide)")
+            parse_spec("aranet-oxide 0.0.1 (path+file:///home/me/src/aranet-oxide)")
                 .unwrap();
         assert_eq!(n, "aranet-oxide");
         assert_eq!(
             s,
             Source::Path {
-                path: PathBuf::from("/home/dan/dev/ideas/aranet-oxide")
+                path: PathBuf::from("/home/me/src/aranet-oxide")
             }
         );
     }
